@@ -1,0 +1,145 @@
+{
+  "info": {
+    "name": "Collaborative To-Do List REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "CREATE Task (POST /api/tasks)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Design Task Schema\",\n  \"description\": \"Create Mongoose schema with timestamps and validation\",\n  \"isCompleted\": false,\n  \"dueDate\": \"2026-12-15T23:59:00.000Z\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "READ ALL Tasks (GET /api/tasks)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      }
+    },
+    {
+      "name": "READ Completed Tasks (GET /api/tasks?completed=true)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/tasks?completed=true",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "completed",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "READ ONE Task (GET /api/tasks/:id)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/REPLACE_WITH_TASK_ID",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tasks",
+            "REPLACE_WITH_TASK_ID"
+          ]
+        }
+      }
+    },
+    {
+      "name": "UPDATE Task (PATCH /api/tasks/:id)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"isCompleted\": true\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/REPLACE_WITH_TASK_ID",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tasks",
+            "REPLACE_WITH_TASK_ID"
+          ]
+        }
+      }
+    },
+    {
+      "name": "DELETE Task (DELETE /api/tasks/:id)",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:3000/api/tasks/REPLACE_WITH_TASK_ID",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "tasks",
+            "REPLACE_WITH_TASK_ID"
+          ]
+        }
+      }
+    }
+  ]
+}

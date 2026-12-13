@@ -1,0 +1,58 @@
+@baseUrl = http://localhost:3000
+@taskId = 6b1ee8b6a1e60c048a38179f
+### 1. CREATE Task 201 Created)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish REST API endpoints",
+  "description": "Implement CRUD routes and Mongoose validation",
+  "isCompleted": false,
+  "dueDate": "2026-12-15T23:59:00.000Z"
+}
+
+### 1b. CREATE Task Validation Failure (400 Bad Request - missing title)
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "Missing required title field"
+}
+
+### 2. READ ALL Tasks (200 OK)
+GET {{baseUrl}}/api/tasks
+
+### 2b. READ ALL Completed Tasks (200 OK)
+GET {{baseUrl}}/api/tasks?completed=true
+
+### 3. READ INDIVIDUAL Task (200 OK)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### 3b. READ INDIVIDUAL Task Not Found (404 Not Found)
+GET {{baseUrl}}/api/tasks/000000000000000000000000
+
+### 4. UPDATE Task via PATCH (200 OK)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Finish REST API endpoints (Updated)",
+  "isCompleted": true
+}
+
+### 4b. UPDATE Task via PUT (200 OK)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Full replacement update",
+  "description": "Updated via PUT",
+  "isCompleted": true,
+  "dueDate": "2026-12-16T18:00:00.000Z"
+}
+
+### 5. DELETE Task (204 No Content)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
+
+### 6. Global 500 Error Test (No Stack Trace)
+GET {{baseUrl}}/api/test-error
